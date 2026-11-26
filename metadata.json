@@ -1,0 +1,6 @@
+{
+  "name": "NatakBox OTT",
+  "description": "Cinematic Android OTT streaming app for movies, web series, watchlists, subscriptions, and admin content management backed by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

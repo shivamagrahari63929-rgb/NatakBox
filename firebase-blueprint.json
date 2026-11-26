@@ -1,0 +1,324 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account profile and preference settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User Google account email." },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL." },
+        "role": { "type": "string", "enum": ["USER", "ADMIN", "SUPER_ADMIN"], "description": "User role label; privileges enforced via /admins." },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi"], "description": "App UI language code." },
+        "subscriptionStatus": { "type": "string", "enum": ["FREE", "PREMIUM_MONTHLY", "PREMIUM_YEARLY"], "description": "Current subscription tier." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "email", "role", "preferredLanguage", "subscriptionStatus", "createdAt", "updatedAt"]
+    },
+    "Movie": {
+      "title": "Movie",
+      "description": "Movie catalog item with HLS streaming source.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "originalTitle": { "type": "string" },
+        "description": { "type": "string" },
+        "posterUrl": { "type": "string" },
+        "backdropUrl": { "type": "string" },
+        "trailerUrl": { "type": "string" },
+        "streamUrl": { "type": "string" },
+        "streamAssetId": { "type": "string" },
+        "releaseYear": { "type": "integer" },
+        "language": { "type": "string" },
+        "genre": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "ageRating": { "type": "string" },
+        "director": { "type": "string" },
+        "cast": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "premiumOnly": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "viewCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "DRAFT", "SCHEDULED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "posterUrl", "backdropUrl", "streamUrl", "releaseYear", "language", "genre", "durationMinutes", "ageRating", "featured", "trending", "premiumOnly", "status", "createdAt", "updatedAt"]
+    },
+    "Series": {
+      "title": "Series",
+      "description": "Web series metadata document.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "posterUrl": { "type": "string" },
+        "backdropUrl": { "type": "string" },
+        "trailerUrl": { "type": "string" },
+        "genre": { "type": "string" },
+        "language": { "type": "string" },
+        "releaseYear": { "type": "integer" },
+        "ageRating": { "type": "string" },
+        "director": { "type": "string" },
+        "cast": { "type": "array" },
+        "totalSeasons": { "type": "integer" },
+        "featured": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "premiumOnly": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "DRAFT", "SCHEDULED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "posterUrl", "backdropUrl", "genre", "language", "releaseYear", "totalSeasons", "featured", "trending", "premiumOnly", "status", "createdAt", "updatedAt"]
+    },
+    "Episode": {
+      "title": "Episode",
+      "description": "Individual web series episode with HLS streaming source.",
+      "type": "object",
+      "properties": {
+        "seriesId": { "type": "string" },
+        "seasonNumber": { "type": "integer" },
+        "episodeNumber": { "type": "integer" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "streamUrl": { "type": "string" },
+        "streamAssetId": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "releaseDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "DRAFT"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seriesId", "seasonNumber", "episodeNumber", "title", "description", "thumbnailUrl", "streamUrl", "durationMinutes", "status", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Content genre or collection category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "nameHi": { "type": "string" },
+        "slug": { "type": "string" },
+        "displayOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "displayOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Home screen hero carousel banner.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "targetContentId": { "type": "string" },
+        "targetContentType": { "type": "string", "enum": ["MOVIE", "SERIES"] },
+        "displayOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "imageUrl", "targetContentId", "targetContentType", "displayOrder", "active", "createdAt", "updatedAt"]
+    },
+    "WatchHistoryEntry": {
+      "title": "WatchHistoryEntry",
+      "description": "Per-user playback progress synchronization record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "contentId": { "type": "string" },
+        "contentType": { "type": "string", "enum": ["MOVIE", "SERIES"] },
+        "title": { "type": "string" },
+        "posterUrl": { "type": "string" },
+        "episodeId": { "type": "string" },
+        "seasonNumber": { "type": "integer" },
+        "episodeNumber": { "type": "integer" },
+        "progressSeconds": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contentId", "contentType", "title", "progressSeconds", "durationSeconds", "createdAt", "updatedAt"]
+    },
+    "WatchlistEntry": {
+      "title": "WatchlistEntry",
+      "description": "User saved movie or series bookmark.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "contentId": { "type": "string" },
+        "contentType": { "type": "string", "enum": ["MOVIE", "SERIES"] },
+        "title": { "type": "string" },
+        "posterUrl": { "type": "string" },
+        "genre": { "type": "string" },
+        "releaseYear": { "type": "integer" },
+        "premiumOnly": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contentId", "contentType", "title", "premiumOnly", "createdAt"]
+    },
+    "SubscriptionRecord": {
+      "title": "SubscriptionRecord",
+      "description": "Server-verified subscription record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "planId": { "type": "string", "enum": ["FREE", "PREMIUM_MONTHLY", "PREMIUM_YEARLY"] },
+        "provider": { "type": "string", "enum": ["GOOGLE_PLAY", "RAZORPAY", "ADMIN_GRANT"] },
+        "providerSubscriptionId": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "EXPIRED", "CANCELLED", "PENDING_VERIFICATION"] },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planId", "provider", "status", "startDate", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Server-verified payment transaction record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "planId": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "currency": { "type": "string" },
+        "provider": { "type": "string" },
+        "transactionRef": { "type": "string" },
+        "status": { "type": "string", "enum": ["VERIFIED", "PENDING", "FAILED", "REFUNDED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planId", "amountInr", "currency", "provider", "status", "createdAt"]
+    },
+    "AdvertisementConfig": {
+      "title": "AdvertisementConfig",
+      "description": "Ad placement and monetization config controlled by admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "placement": { "type": "string", "enum": ["HOME_BANNER", "DETAILS_NATIVE", "PRE_ROLL_INTERSTITIAL"] },
+        "adUnitId": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "frequencyMinutes": { "type": "integer" },
+        "adFreeForPremium": { "type": "boolean" },
+        "impressions": { "type": "integer" },
+        "clicks": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "placement", "adUnitId", "enabled", "frequencyMinutes", "adFreeForPremium", "impressions", "clicks", "createdAt", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global platform configuration.",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "defaultLanguage": { "type": "string", "enum": ["en", "hi"] },
+        "adsEnabled": { "type": "boolean" },
+        "adFrequencyMinutes": { "type": "integer" },
+        "maintenanceMode": { "type": "boolean" },
+        "supportEmail": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appName", "tagline", "defaultLanguage", "adsEnabled", "adFrequencyMinutes", "maintenanceMode", "supportEmail", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator registry entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "ADMIN"] },
+        "grantedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "displayName", "role", "grantedByUid", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Platform announcement or new release alert.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "titleHi": { "type": "string" },
+        "body": { "type": "string" },
+        "bodyHi": { "type": "string" },
+        "targetAudience": { "type": "string", "enum": ["ALL", "PREMIUM", "FREE"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "targetAudience", "active", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile documents."
+    },
+    "/users/{userId}/watchHistory/{contentId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryEntry" },
+      "description": "User playback progress entries."
+    },
+    "/users/{userId}/watchlist/{contentId}": {
+      "schema": { "$ref": "#/entities/WatchlistEntry" },
+      "description": "User saved watchlist entries."
+    },
+    "/users/{userId}/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRecord" },
+      "description": "User subscription status records (admin/server managed)."
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "User payment history records (admin/server managed)."
+    },
+    "/movies/{movieId}": {
+      "schema": { "$ref": "#/entities/Movie" },
+      "description": "OTT movie catalog."
+    },
+    "/series/{seriesId}": {
+      "schema": { "$ref": "#/entities/Series" },
+      "description": "OTT web series catalog."
+    },
+    "/episodes/{episodeId}": {
+      "schema": { "$ref": "#/entities/Episode" },
+      "description": "OTT web series episodes."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Genre and collection categories."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Featured home carousel banners."
+    },
+    "/advertisements/{adId}": {
+      "schema": { "$ref": "#/entities/AdvertisementConfig" },
+      "description": "Advertisement unit configurations."
+    },
+    "/appSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Global app configuration settings."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin and super admin registry."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Platform notifications and release alerts."
+    }
+  }
+}
